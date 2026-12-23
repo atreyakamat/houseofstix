@@ -106,7 +106,7 @@ describe("tools switched off in stack.conf", () => {
     const file = join(dir, "stack.conf");
     writeFileSync(file, "# c\nhub base yes self docker-compose.yml\nshopops core no https://github.com/a/b x.yml\nreceipts heavy no https://github.com/a/c y.yml  # off\n");
     vi.stubEnv("STACK_FILE", file);
-    expect([...disabledIds()].sort()).toEqual(["receipts"]);
+    expect([...disabledIds()].sort()).toEqual(["receipts", "uptime"]);
     vi.stubEnv("STACK_FILE", join(dir, "missing.conf"));
     expect(disabledIds().size).toBe(0);
   });
