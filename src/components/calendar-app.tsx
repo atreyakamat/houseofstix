@@ -208,6 +208,9 @@ export function CalendarApp({ events, error, onChanged }: Props) {
             aria-label={draft.id ? "Edit event" : "New event"}
           >
             <h3 className="font-medium">{draft.id ? "Edit event" : "New event"}</h3>
+            {draft.source === "shop" && (
+              <p className="rounded-lg bg-lemon/10 px-3 py-2 text-xs text-lemon">This stall comes from the shop. Change or remove it in shop admin → Stalls; it updates here within 5 minutes.</p>
+            )}
             <label className="block space-y-1 text-xs text-mute">
               <span>What</span>
               <input className={field} required maxLength={120} value={draft.title} placeholder="Sunday stall at Mapusa market" onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
@@ -241,7 +244,7 @@ export function CalendarApp({ events, error, onChanged }: Props) {
               <textarea className={`${field} min-h-20`} maxLength={1000} value={draft.notes ?? ""} placeholder="Stall fee, contact, what to bring" onChange={(e) => setDraft({ ...draft, notes: e.target.value || undefined })} />
             </label>
             <div className="flex items-center gap-2 pt-1">
-              {draft.id && (
+              {draft.id && draft.source !== "shop" && (
                 <button type="button" className="rounded-md px-3 py-1.5 text-sm text-down hover:bg-down/10 disabled:opacity-50" disabled={busy} onClick={remove}>
                   Delete
                 </button>
@@ -250,7 +253,7 @@ export function CalendarApp({ events, error, onChanged }: Props) {
               <button type="button" className="rounded-md px-3 py-1.5 text-sm text-mute hover:text-paper" onClick={() => setDraft(null)}>
                 Cancel
               </button>
-              <button type="submit" className="rounded-md bg-lemon px-3 py-1.5 text-sm font-medium text-ink disabled:opacity-50" disabled={busy}>
+              <button type="submit" className="rounded-md bg-lemon px-3 py-1.5 text-sm font-medium text-ink disabled:opacity-50" disabled={busy || draft.source === "shop"}>
                 {busy ? "Saving…" : "Save"}
               </button>
             </div>

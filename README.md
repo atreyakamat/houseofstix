@@ -21,6 +21,7 @@ The Stix control room: one screen to open, watch and operate every tool. Each to
 
 A built-in **Calendar** window for stall days, college events, coupon end dates and anything else with a date.
 
+- **Stalls come from the shop.** Upcoming stalls entered in shop admin → Stalls show here automatically (read-only, refreshed every 5 minutes). Add new stalls in the shop, not here, so the website, app and calendar all agree. Set `SHOP_URL=off` to hide them.
 - Month view (Monday first) plus a "Coming up" list; on a phone it shows just the list. The Calendar card on the desktop shows the next event.
 - Click a day to add an event, click an event to edit or delete it. Kinds: Stall, College event, Coupon ends, Other.
 - **Import CSV**: save the pop-up sheet (for example "Goa Sundays master") as CSV and pick it. It needs a `Sunday` or `Date` column and an `Event` or `Title` column. A cell like `2026-11-01 / 2026-11-08` becomes one event per day. Rows marked Skip, or with no real date, are left out and listed. Venue, status, next step, fee and contact go into the event's place and notes. Importing the same sheet again only adds what's new.
@@ -47,7 +48,7 @@ The control room stays closed (it shows a setup message, not the tools) until `H
 ## Security
 
 - Home network only. Do not expose this to the internet.
-- One password, checked in constant time, 5 tries a minute per visitor. The login cookie is signed, HTTP-only, and lasts 7 days.
+- One password, checked in constant time, 10 tries a minute per visitor. The login cookie is signed, HTTP-only, and lasts 7 days.
 - The control room only *reads* each tool's health address. It does not touch Docker yet.
 
 ## Not built yet
