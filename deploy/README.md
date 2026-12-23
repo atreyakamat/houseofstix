@@ -11,7 +11,7 @@
 | InWoice | core | `:5000` | built from `atreyakamat/InWoice` (Postgres + app) |
 | Sticker maker | heavy | web `:8301`, API `127.0.0.1:8000` (this machine only) | built from `atreyakamat/Stix-Sticker-Maker`, web moved off 8080 |
 | ScaleUp | heavy | `:7756` | **already running** on the home lab; only started, stopped and checked |
-| Uptime + shop backup | off | `:3001` | `homelab/` in `atreyakamat/stixnvibes-nv`, see below |
+| Uptime + shop backup | core | `:3001` | `homelab/` in `atreyakamat/stixnvibes-nv`, see below |
 | Receipt maker | off | `:8302` | disabled, see below |
 
 Tiers: **base** and **core** start at boot (`stixctl boot`). **heavy** starts only when you ask (`stixctl up heavy`).
@@ -63,13 +63,16 @@ Set `ALERT_WEBHOOK_URL` in `~/stix/env/hub.env` and run `stixctl up hub`. The co
 - Secrets: `~/stix/env/<id>.env`, mode 600, outside every repository. Bootstrap generates random database passwords and login secrets and leaves anything you must supply (passwords, API keys) for you.
 - Data: Docker volumes of each tool, plus `~/stix/data/<id>` for tools that keep files on the host (shop backups). `stixctl` never removes either.
 
-## Not running yet, and worth starting
-
-- **Uptime Kuma and the nightly shop backup** (`homelab/` in `stixnvibes-nv`) did not appear in your `docker ps`. The backup protects the shop's data, so it is the next thing to start: set `BACKUP_TOKEN` on Netlify and in that folder's `.env`, then `docker compose up -d --build` there.
-
 ## Uptime + shop backup (`shopops`)
 
-After the stixnvibes-nv "House of Stix" PR is merged: set `BACKUP_TOKEN` on Netlify, set `shopops` to `yes` in `deploy/stack.conf`, run `stixctl bootstrap`, put the same token in `~/stix/env/shopops.env`, then `stixctl up shopops`.
+On by default: the shop's data has no other copy outside Supabase. Two steps only you can do:
+
+1. Make a token: `openssl rand -base64 48`.
+2. Add it on Netlify as `BACKUP_TOKEN` for the shop (Site settings → Environment variables, production), then redeploy the shop.
+3. On the home lab: `./deploy/stixctl bootstrap`, put the same token in `~/stix/env/shopops.env` (`BACKUP_TOKEN=...`), then `./deploy/stixctl up shopops`.
+4. Test it now: `docker exec stix-shopops-backup-1 backup.sh`, then `ls ~/stix/data/shopops/backups` shows today's `.json.gz`.
+
+Backups run every night at 03:00 and keep 30 days. Until step 2 is done the backup container logs "FAILED: download" every night; set `shopops` to `no` in `stack.conf` if you want to wait.
 
 ## Receipt maker
 

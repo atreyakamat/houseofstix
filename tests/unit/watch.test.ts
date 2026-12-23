@@ -114,6 +114,6 @@ describe("tools switched off in stack.conf", () => {
   it("the shipped stack.conf switches off what it says", async () => {
     const { disabledIds } = await import("@/lib/services");
     vi.stubEnv("STACK_FILE", "deploy/stack.conf");
-    expect([...disabledIds()].sort()).toEqual(["receipts", "uptime"]);
+    expect([...disabledIds()].sort()).toEqual(["receipts"]);
   });
 });
