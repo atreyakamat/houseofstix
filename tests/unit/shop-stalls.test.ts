@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isShopEvent, shopStallEvents, shopUrl, stallsToEvents } from "@/lib/shop-stalls";
 
+vi.mock("server-only", () => ({}));
+
 describe("shop stalls on the calendar", () => {
   afterEach(() => vi.unstubAllEnvs());
 
